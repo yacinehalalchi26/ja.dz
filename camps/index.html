@@ -1497,23 +1497,7 @@ body.jam-open{overflow:hidden}
 </section>
 
 
-<!-- ==================== POP-UP « Inscriptions ouvertes » ==================== -->
-<div class="jah-pop-veil" id="jahPopVeil" aria-hidden="true"></div>
-<aside class="jah-pop" id="jahPop" role="dialog" aria-labelledby="jahPopTitle" aria-hidden="true">
-  <button type="button" class="jah-pop-x" id="jahPopX" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <div class="jp-urg"><span class="jp-live" aria-hidden="true"></span><span>Inscriptions ouvertes</span></div>
-  <p class="jp-title" id="jahPopTitle">Shanghai part le <b>19 décembre</b>.</p>
-  <div class="jp-count" id="jpCount" aria-label="Temps restant avant le départ">
-    <div><b id="jpD">--</b><span>jours</span></div><div><b id="jpH">--</b><span>heures</span></div><div><b id="jpM">--</b><span>min</span></div><div><b id="jpS">--</b><span>s</span></div>
-  </div>
-  <div class="jp-opts">
-    <a href="/book/?programme=shanghai" class="jp-opt jp-opt--hot"><span><b>Shanghai</b><small>Hiver · 19–27 déc.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-    <a href="/book/?programme=oxford" class="jp-opt"><span><b>Oxford</b><small>Printemps · 2 sem.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-  </div>
-  <a href="/book/" class="jp-cta">Réserver sa place <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-  <p class="jp-note">3 minutes, sans engagement.</p>
-</aside>
-<button type="button" class="jah-pop-tab" id="jahPopTab" aria-label="Inscriptions ouvertes : voir les séjours" title="Inscriptions ouvertes"><i aria-hidden="true"></i><span><b>Inscriptions ouvertes</b><span> · Shanghai &amp; Oxford</span></span></button>
+
 
 <!-- ==================== 5. PIED DE PAGE ==================== -->
 <footer class="jah-footer">
@@ -1635,35 +1619,7 @@ body.jam-open{overflow:hidden}
 <!-- ==================== FIN DU BLOC ==================== -->
 
 
-<script>
-  /* Pop-up « Inscriptions ouvertes » : glisse depuis la droite en descendant la page (ou après 9 s),
-     à chaque visite ; fermé, il se replie en onglet rayonnant sur le bord droit, qui le rouvre d'un clic */
-  (function () {
-    var pop = document.getElementById('jahPop'), tab = document.getElementById('jahPopTab'), x = document.getElementById('jahPopX'), veil = document.getElementById('jahPopVeil');
-    if (!pop || !tab) return;
-    var shown = false, timer = null;
-    function open() {
-      shown = true; clearTimeout(timer);
-      tab.classList.remove('on');
-      pop.setAttribute('aria-hidden', 'false'); pop.classList.add('on'); if (veil) veil.classList.add('on');
-      window.removeEventListener('scroll', onScroll);
-    }
-    function close() {
-      pop.classList.remove('on'); pop.setAttribute('aria-hidden', 'true'); if (veil) veil.classList.remove('on');
-      setTimeout(function () { tab.classList.add('on'); }, 350);
-    }
-    function onScroll() {
-      var d = document.getElementById('jah-destinations');
-      var y = d ? d.getBoundingClientRect().top : 1e9;
-      if (y < window.innerHeight * .6) open();
-    }
-    timer = setTimeout(open, 5000);
-    if (veil) veil.addEventListener('click', close);
-    x.addEventListener('click', close);
-    tab.addEventListener('click', open);
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pop.classList.contains('on')) close(); });
-  })();
-</script>
+
 <!-- Scroll fluide (Lenis) — repli automatique sur le scroll natif -->
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
 <script>
@@ -1809,63 +1765,6 @@ body.jam-open{overflow:hidden}
   if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ if(es[0].isIntersecting) loop(); else clearInterval(t); }).observe(box); } else loop();
 })();
 </script>
-<style id="ja-pop2">
-/* ===== pop-up : petite carte dans le coin, sans bloquer la page ===== */
-.jah-pop-veil{display:block!important;background:rgba(24,24,28,.28)!important;-webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important}
-#jahPop.jah-pop{left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;width:340px!important;max-width:calc(100vw - 24px)!important;padding:18px 18px 14px!important;border-radius:22px!important;
-  background:rgba(255,255,255,.86)!important;-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border:1px solid rgba(255,255,255,.7)!important;
-  box-shadow:0 24px 60px -12px rgba(37,37,42,.35),0 2px 8px rgba(37,37,42,.08),inset 0 1px 0 #fff!important;
-  opacity:0;transform:translate(-50%,-46%) scale(.96)!important;transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)!important;pointer-events:none;font-family:'Poppins',system-ui,sans-serif;color:#25252A}
-#jahPop.jah-pop.on{opacity:1;transform:translate(-50%,-50%)!important;pointer-events:auto}
-#jahPop .jah-pop-x{top:10px!important;right:10px!important;width:30px!important;height:30px!important;border:0!important;background:rgba(37,37,42,.06)!important;color:#25252A}
-#jahPop .jah-pop-x:hover{background:#25252A!important;color:#fff!important}
-#jahPop .jah-pop-x svg{width:13px;height:13px}
-.jp-urg{display:inline-flex;align-items:center;gap:8px;font-size:.66rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#76142E}
-.jp-live{position:relative;width:8px;height:8px;border-radius:50%;background:#D7263D}
-.jp-live::after{content:"";position:absolute;inset:0;border-radius:50%;background:#D7263D;animation:jpPing 1.6s ease-out infinite}
-@keyframes jpPing{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.8);opacity:0}}
-.jp-title{margin:8px 34px 12px 0!important;font-size:1.12rem;font-weight:500;letter-spacing:-.025em;line-height:1.25}
-.jp-title b{font-weight:700;color:#76142E}
-.jp-count{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
-.jp-count div{display:grid;justify-items:center;padding:8px 0 6px;border-radius:12px;background:#76142E;color:#fff}
-.jp-count b{font-size:1.25rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.jp-count span{margin-top:3px;font-size:.58rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
-.jp-opts{border-top:1px solid rgba(37,37,42,.1)}
-.jp-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px solid rgba(37,37,42,.1);color:#25252A;text-decoration:none;transition:padding .35s cubic-bezier(.16,1,.3,1),color .3s}
-.jp-opt span{display:grid}
-.jp-opt b{font-size:.98rem;font-weight:600;letter-spacing:-.015em}
-.jp-opt small{font-size:.76rem;color:#6E6E73}
-.jp-opt svg{width:16px;height:16px;flex:none;color:#76142E;transition:transform .35s}
-.jp-opt:hover{padding-left:6px;color:#76142E}.jp-opt:hover svg{transform:translateX(3px)}
 
-.jp-cta{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:13px 18px;border-radius:999px;background:#76142E;color:#fff;font-size:.92rem;font-weight:600;text-decoration:none;box-shadow:0 8px 20px -8px rgba(118,20,46,.6);transition:background .3s,transform .3s}
-.jp-cta svg{width:16px;height:16px;transition:transform .35s}
-.jp-cta:hover{background:#4E1022}.jp-cta:hover svg{transform:translateX(3px)}
-.jp-note{margin:8px 0 0!important;text-align:center;font-size:.72rem;color:#6E6E73}
-@media(max-width:640px){
- #jahPop.jah-pop{width:calc(100vw - 32px)!important;max-width:360px!important;padding:14px 14px 12px!important;border-radius:20px!important}
- .jp-title{font-size:1rem;margin:6px 34px 10px 0!important}
- .jp-count{margin-bottom:10px}.jp-count div{padding:6px 0 5px;border-radius:10px}.jp-count b{font-size:1.05rem}
- .jp-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:0}
- .jp-opt{padding:9px 10px;border:1px solid rgba(37,37,42,.12);border-radius:12px}
- .jp-opt svg{display:none}
- .jp-opt:hover{padding-left:10px}
- .jp-cta{margin-top:10px;padding:12px}
- .jp-note{display:none}
-}
-@media(prefers-reduced-motion:reduce){.jp-live::after{animation:none}}
-</style>
-<script>
-(function(){
-  /* compte à rebours jusqu'au départ pour Shanghai (19 décembre 2026, heure d'Alger) */
-  var end=new Date('2026-12-19T00:00:00+01:00').getTime(), d=document.getElementById('jpD'), h=document.getElementById('jpH'), m=document.getElementById('jpM'), s=document.getElementById('jpS'), box=document.getElementById('jpCount');
-  if(!d) return;
-  function p(n){ return (n<10?'0':'')+n; }
-  function tick(){ var t=Math.max(0,end-Date.now()); if(t===0){ box.style.display='none'; return; }
-    var dd=Math.floor(t/864e5), hh=Math.floor(t/36e5)%24, mm=Math.floor(t/6e4)%60, ss=Math.floor(t/1e3)%60;
-    d.textContent=dd; h.textContent=p(hh); m.textContent=p(mm); s.textContent=p(ss); }
-  tick(); setInterval(tick,1000);
-})();
-</script>
 </body>
 </html>
